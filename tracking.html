@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Відстеження замовлення</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+	<h1>📦 Відстеження замовлення</h1>
+	<a href="index.html">← На головну</a>
+</header>
+
+<section class="tracking-box">
+	<input type="text" id="order-id" placeholder="Введіть номер замовлення">
+	<button onclick="trackOrder()">Перевірити</button>
+	<p id="tracking-result"></p>
+</section>
+
+<script>
+function trackOrder() {
+	let id = document.getElementById("order-id").value;
+	let result = document.getElementById("tracking-result");
+
+	if (id === "1234") {
+		result.innerText = "🛵 Замовлення в дорозі!";
+	}
+	else if (id === "1111") {
+		result.innerText = "🍳 Замовлення готується!";
+	}
+	else {
+		result.innerText = "❌ Замовлення не знайдено";
+	}
+}
+</script>
+
+</body>
+</html>

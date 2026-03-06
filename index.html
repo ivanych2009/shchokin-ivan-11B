@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<title>Food Delivery</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+	<h1>🍔 Food Delivery</h1>
+	<p>Швидка доставка улюбленої їжі прямо до вашого дому!</p>
+</header>
+
+<nav class="menu">
+	<a href="tracking.html">Відстеження замовлень</a>
+
+	<div class="dropdown">
+		<a href="#">Каталог ▼</a> 
+		<div class="dropdown-content">
+			<a href="index.html#sushi">Суші</a>
+			<a href="index.html#pizza">Піца</a>
+			<a href="index.html#burgers">Бургери</a>
+		</div>
+	</div>
+
+	<a href="contacts.html">Контакти</a>
+	<a href="cart.html">🛒 Кошик</a>
+</nav>
+
+<section id="catalog">
+	<h2>📋 Наш каталог</h2>
+	<p>Обирайте страви з найкращих ресторанів міста!</p>
+</section>
+
+<section id="sushi">
+	<h2>🍣 Суші</h2>
+
+	<div class="item">
+		<img src="images/philadelphia.jpg" alt="Філадельфія">
+		<h3>Філадельфія</h3>
+		<p>Лосось, вершковий сир, огірок</p>
+		<p><strong>250 грн</strong></p>
+		<a href="product.html?name=Філадельфія&price=250&src="images/philadelphia.jpg" class="btn">Детальніше</a>
+	</div>
+
+	<div class="item">
+		<img src="images/California.jpg" alt="Каліфорнія">
+		<h3>Каліфорнія</h3>
+		<p>Краб, авокадо, огірок</p>
+		<p><strong>220 грн</strong></p>
+		<a href="product.html?name=Каліфорнія&price=250&src="images/California.jpg" class="btn">Детальніше</a>
+	</div>
+</section>
+
+<section id="pizza">
+	<h2>🍕 Піца</h2>
+	<div class="item">
+		<img src="images/margarita.jpg" alt="Маргарита">
+		<h3>Маргарита</h3>
+		<p>Томатний соус, сир моцарела</p>
+		<p><strong>Ціна: 180 грн</strong></p>
+		<a href="product.html?name=Маргарита&price=250&src="images/margarita.jpg" class="btn">Детальніше</a>
+	</div>
+
+	<div class="item">
+		<img src="images/pepperoni.jpg" alt="Пепероні">
+		<h3>Пепероні</h3>
+		<p>Салямі, сир, томатний соус</p>
+		<p><strong>Ціна: 210 грн</strong></p>
+		<a href="product.html?name=Пепероні&price=250&src="images/pepperoni.jpg" class="btn">Детальніше</a>
+	</div>
+</section>
+
+<section id="burgers">
+	<h2>🍔 Бургери</h2>
+	<div class="item">
+		<img src="images/cheeseburger.jpg" alt="Чізбургер">
+		<h3>Чізбургер</h3>
+		<p>Яловичина, сир чеддер, соус</p>
+		<p><strong>Ціна: 150 грн</strong></p>
+		<a href="product.html?name=Чізбургер&price=250&src="images/cheeseburger.jpg" class="btn">Детальніше</a>
+	</div>
+
+	<div class="item">
+		<img src="images/baconburger.jpg" alt="Бекон бургер">
+		<h3>Бекон бургер</h3>
+		<p>Яловичина, бекон, сир, соус BBQ</p>
+		<p><strong>Ціна: 170 грн</strong></p>
+		<a href="product.html?name=Бекон бургер&price=250&src="images/baconburger.jpg" class="btn">Детальніше</a>
+	</div>
+</section>
+
+<section id="tracking">
+	<h2>🚚 Відстеження замовлення</h2>
+	<p>Введіть номер замовлення:</p>
+	<input type="text" placeholder="Номер замовлення">
+	<button>Перевірити</button>
+</section>
+
+<section id="contacts">
+	<h2>📞 Контакти</h2>
+	<p>Телефон: +380 99 123 45 67</p>
+	<p>Email: support@fooddelivery.ua</p>
+	<p>Адреса: м. Київ, вул. Смачна, 10</p>
+</section>
+
+<footer>
+	<p>© 2026 Food Delivery. Всі права захищені.</p>
+</footer>
+
+<div class="cart" onclick="toggleCart()">🛒 Кошик (<span id="cart-count">0</span>)</div>
+
+<div class="cart-box" id="cart-box">
+	<h3>Ваше замовлення</h3>
+	<ul id="cart-items"></ul>
+	<button onclick="clearCart()">Очистити</button>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(item) {
+	cart.push(item);
+	document.getElementById("cart-count").innerText = cart.length;
+
+	let li = document.createElement("li");
+	li.innerText = item;
+	document.getElementById("cart-items").appendChild(li);
+}
+
+function toggleCart() {
+	let box = document.getElementById("cart-box");
+	box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function clearCart() {
+	cart = [];
+	document.getElementById("cart-count").innerText = 0;
+	document.getElementById("cart-items").innerHTML = "";
+}
+
+function toggleTheme() {
+	document.body.classList.toggle("dark-mode");
+}
+</script>
+</body>
+</html>

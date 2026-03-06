@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Контакти</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+	<h1>📞 Контакти</h1>
+	<a href="index.html">← На головну</a>
+</header>
+
+<section class="contact-box">
+	<h3>Наші контакти:</h3>
+	<p>📍 м. Київ, вул. Смачна 10</p>
+	<p>📞 +380 99 123 45 67</p>
+	<p>📧 support@fooddelivery.ua</p>
+
+	<h3>Написати нам:</h3>
+	<input type="text" placeholder="Ваше ім'я"><br><br>
+	<input type="email" placeholder="Email"><br><br>
+	<textarea placeholder="Ваше повідомлення"></textarea><br><br>
+	<button onclick="sendMessage()">Надіслати</button>
+	<p id="msg-result"></p>
+</section>
+
+<script>
+function sendMessage() {
+	document.getElementById("msg-result").innerText = "✅ Повідомлення надіслано!";
+}
+</script>
+
+</body>
+</html>
